@@ -2,23 +2,77 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<title>QRikon</title>
+<meta name="description" content="QRikon dijital menü yönetimi. Windows uygulamasını indirin ve işletmenizin QR menüsünü yönetin.">
+<title>QRikon — Dijital Menü</title>
+<script>
+  'use strict';
+  const menuSlug = new URLSearchParams(location.search).get('m');
+  const menuTarget = menuSlug !== null && /^[a-z0-9-]{3,120}$/.test(menuSlug)
+    ? 'https://qrikon.qrikon-menu.workers.dev/menu/' + menuSlug : null;
+  if (menuSlug !== null) {
+    document.documentElement.classList.add('menu-mode');
+    if (menuTarget) location.replace(menuTarget);
+  }
+</script>
+<style>
+:root{color-scheme:dark;--bg:#0b111c;--panel:#141f2f;--line:#26364a;--text:#f3f6fb;--muted:#a7b6c8;--green:#60e7b3}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Inter,Segoe UI,Arial,sans-serif;color:var(--text);line-height:1.55}a{color:inherit}a:focus-visible{outline:3px solid var(--green);outline-offset:5px} .wrap{max-width:1170px;margin:auto;padding:0 30px}
+header{border-bottom:1px solid var(--line)} header .wrap{display:flex;align-items:center;justify-content:space-between;height:80px}
+.brand{display:inline-flex;align-items:center;gap:12px;font-size:25px;letter-spacing:-1px;font-weight:750;text-decoration:none}.mark{display:grid;grid-template-columns:repeat(3,7px);grid-template-rows:repeat(3,7px);gap:3px;padding:9px;border-radius:11px;background:var(--green)}.mark i{background:#102132;border-radius:1px}.mark i:nth-child(2),.mark i:nth-child(4),.mark i:nth-child(9){opacity:.23}
+.nav-link{font-size:14px;text-decoration:none;color:var(--muted)}.nav-link:hover{color:var(--green)}
+.hero{min-height:540px;display:grid;grid-template-columns:1.05fr .95fr;gap:55px;align-items:center;padding-top:75px;padding-bottom:75px}
+h1{font-size:clamp(43px,5.2vw,68px);line-height:1.06;letter-spacing:-.055em;margin:0 0 24px}h1 span{color:var(--green)}.lead{font-size:18px;color:var(--muted);max-width:510px;margin:0 0 30px}
+.cta{display:inline-flex;align-items:center;gap:13px;text-decoration:none;padding:15px 25px;border-radius:10px;background:var(--green);color:#0c2922;font-weight:750;box-shadow:0 6px 25px #60e7b326;transition:transform .15s,background .15s}.cta:hover{background:#84f4ca;transform:translateY(-2px)}.download-icon{font-size:23px;line-height:1}.meta{font-size:13px;color:var(--muted);margin:13px 0 0}.release{display:inline-block;margin-top:12px;font-size:13px;color:#b9c7d8;text-underline-offset:4px}
+.visual{position:relative;padding:30px 0 42px;isolation:isolate}.visual::before{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(ellipse,#247e7250,transparent 70%);z-index:-1}.window{border:1px solid #35465b;border-radius:15px;background:#142033;box-shadow:0 30px 65px #0007;overflow:hidden;transform:rotate(-2deg)}.window-top{display:flex;align-items:center;gap:8px;padding:14px 18px;border-bottom:1px solid var(--line);color:#c7d8e8;font-size:13px}.dot{width:8px;height:8px;border-radius:50%;background:#617287}.dot:first-child{background:var(--green)}.window-top strong{margin-left:9px;font-weight:600}.window-body{display:grid;grid-template-columns:110px 1fr;min-height:246px}.side{padding:20px 12px;background:#101a29;border-right:1px solid var(--line);font-size:12px;color:#a7b6c8}.side div{padding:7px 9px;margin:4px 0;white-space:nowrap}.side .active{background:#26473f;color:var(--green);border-radius:6px}.inside{padding:23px}.inside h2{font-size:19px;margin:0 0 17px}.mock-row{display:flex;align-items:center;gap:10px;border:1px solid #314157;border-radius:9px;padding:12px;margin:9px 0;color:#c9d6e5;font-size:13px}.mini{width:27px;height:27px;border-radius:6px;background:#264a43;display:grid;place-items:center;color:var(--green);font-weight:bold}.mock-row span:last-child{margin-left:auto;color:var(--muted)}
+.phone{position:absolute;right:-6px;bottom:-2px;width:137px;border-radius:21px;border:5px solid #435469;background:#eff5f1;color:#172b24;box-shadow:0 16px 35px #0008;padding:13px 11px;transform:rotate(6deg)}.phone small{font-size:9px;color:#437361}.phone h3{font-size:16px;line-height:1.2;margin:8px 0 13px}.phone-item{padding:8px 7px;border-radius:7px;background:white;font-size:10px;margin:6px 0}.phone-item b{display:block;margin-top:3px;color:#32775c}
+.features{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:30px 0;gap:25px}.feature{padding:6px 12px 6px 0}.feature h2{font-size:17px;margin:0 0 7px}.feature p{font-size:14px;color:var(--muted);margin:0}.feature:not(:last-child){border-right:1px solid var(--line)}
+.requirements{padding:40px 0 55px;display:flex;justify-content:space-between;gap:35px;align-items:flex-start}.requirements h2{font-size:21px;margin:0 0 8px}.requirements p{color:var(--muted);font-size:14px;max-width:660px;margin:0}.requirements a{font-size:13px;white-space:nowrap;text-underline-offset:4px;color:var(--green)}
+footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:13px}
+#menu-status{display:none;padding:32px;font-size:16px}.menu-mode #landing{display:none}.menu-mode #menu-status{display:block}
+@media(max-width:780px){.wrap{padding-left:21px;padding-right:21px}header .wrap{height:68px}.hero{grid-template-columns:1fr;gap:12px;padding-top:52px;padding-bottom:42px;min-height:auto}.visual{max-width:470px;margin:0 auto;width:100%}.features{grid-template-columns:1fr;gap:18px}.feature:not(:last-child){border-right:0;border-bottom:1px solid var(--line);padding-bottom:18px}.requirements{flex-direction:column;gap:15px}}@media(max-width:370px){.window-body{grid-template-columns:90px 1fr}.inside{padding:15px}.phone{width:112px;right:-5px}.nav-link{font-size:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
 </head>
 <body>
-<main id="status" aria-live="polite">QRikon — geçerli işletme menüsü bağlantısını kullanın.</main>
+<main id="menu-status" aria-live="polite">Menü bağlantısı kontrol ediliyor…</main>
+<div id="landing">
+<header><div class="wrap"><a class="brand" href="./" aria-label="QRikon ana sayfa"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>QRikon</a><a class="nav-link" href="#sistem">Sistem gereksinimleri</a></div></header>
+<main class="wrap">
+<section class="hero">
+<div><h1>Menünüz,<br><span>her masada.</span></h1><p class="lead">İşletmenizin dijital menüsünü oluşturun, fiyat ve ürünlerinizi yönetin. Müşterileriniz QR kodunu okutarak menünüze ulaşsın.</p>
+<a class="cta" href="https://github.com/sloflex6-hash/QRikon-Redirect/releases/download/v0.2.0/QRikon_Setup.exe"><span class="download-icon" aria-hidden="true">↓</span> Windows için indir</a>
+<p class="meta">Windows 10/11 · 64 bit · v0.2.0 · yaklaşık 49 MB</p>
+<a class="release" href="https://github.com/sloflex6-hash/QRikon-Redirect/releases">Sürümler ve indirme dosyaları</a></div>
+<div class="visual" aria-label="QRikon yönetim paneli ve mobil menünün temsili görünümü">
+<div class="window" aria-hidden="true"><div class="window-top"><span class="dot"></span><span class="dot"></span><span class="dot"></span><strong>QRikon</strong></div><div class="window-body"><div class="side"><div class="active">Kategoriler</div><div>Masalar</div><div>Hesap</div><div>Yönetici</div></div><div class="inside"><h2>Menü yönetimi</h2><div class="mock-row"><span class="mini">+</span> Ana yemekler <span>›</span></div><div class="mock-row"><span class="mini">+</span> Tatlılar <span>›</span></div><div class="mock-row"><span class="mini">+</span> İçecekler <span>›</span></div></div></div></div>
+<div class="phone" aria-hidden="true"><small>QRikon</small><h3>Dijital menü</h3><div class="phone-item">Ana yemekler<b>Menüyü gör ›</b></div><div class="phone-item">Tatlılar<b>Menüyü gör ›</b></div></div>
+</div>
+</section>
+<section class="features" aria-label="QRikon özellikleri">
+<div class="feature"><h2>İşletmeye özel QR</h2><p>Her işletmenin ayrı menü adresi ve QR kodu.</p></div>
+<div class="feature"><h2>Kolay menü yönetimi</h2><p>Kategorileri, ürünleri, fiyatları ve görselleri düzenleyin.</p></div>
+<div class="feature"><h2>İndirme gerektirmeyen menü</h2><p>Müşteriler menüyü telefonlarının tarayıcısında görüntüler.</p></div>
+</section>
+<section id="sistem" class="requirements"><div><h2>Sistem gereksinimleri</h2><p>Windows 10 veya 11 (x64), internet bağlantısı ve Microsoft Edge WebView2 Runtime gerekir. İlk işletme kurulumu için QRikon sahibinin yetki kodu gereklidir.</p></div><a href="https://developer.microsoft.com/microsoft-edge/webview2/">WebView2 bilgileri</a></section>
+</main>
+<footer><div class="wrap">QRikon · Dijital menü yönetimi</div></footer>
+</div>
 <script>
-'use strict';
-const slug=new URLSearchParams(location.search).get('m')||'';
-if(/^[a-z0-9-]{3,120}$/.test(slug)){
-  const target='https://qrikon.qrikon-menu.workers.dev/menu/'+slug;
-  const status=document.getElementById('status');
-  status.textContent='Menüye yönlendiriliyorsunuz… ';
-  const a=document.createElement('a');a.href=target;a.textContent='Menüyü aç';status.append(a);
-  location.replace(target);
-}
+  if (menuSlug !== null) {
+    const status = document.getElementById('menu-status');
+    if (menuTarget) {
+      status.textContent = 'Menüye yönlendiriliyorsunuz… ';
+      const a = document.createElement('a');
+      a.href = menuTarget;
+      a.textContent = 'Menüyü aç';
+      status.append(a);
+    } else {
+      status.textContent = 'Geçersiz menü bağlantısı. İşletmenin QR kodunu tekrar okutun.';
+    }
+  }
 </script>
+<noscript><p>QR menü bağlantılarını açmak için tarayıcınızda JavaScript etkin olmalıdır.</p></noscript>
 </body>
 </html>
