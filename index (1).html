@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>QRikon</title>
+</head>
+<body>
+<main id="status" aria-live="polite">QRikon — geçerli işletme menüsü bağlantısını kullanın.</main>
+<script>
+'use strict';
+const slug=new URLSearchParams(location.search).get('m')||'';
+if(/^[a-z0-9-]{3,120}$/.test(slug)){
+  const target='https://qrikon.qrikon-menu.workers.dev/menu/'+slug;
+  const status=document.getElementById('status');
+  status.textContent='Menüye yönlendiriliyorsunuz… ';
+  const a=document.createElement('a');a.href=target;a.textContent='Menüyü aç';status.append(a);
+  location.replace(target);
+}
+</script>
+</body>
+</html>
